@@ -1,0 +1,10 @@
+{
+  "events": [
+    { "id": "1", "title": "Tech Talk: AI in Ethiopia", "date": "2026-12-20", "location": "Main Hall", "totalSeats": 100, "rsvpCount": 42, "status": "open" },
+    { "id": "2", "title": "Coding Bootcamp Kickoff", "date": "2026-12-22", "location": "Lab 3", "totalSeats": 30, "rsvpCount": 30, "status": "full" },
+    { "id": "3", "title": "Chess Club Tournament", "date": "2026-12-23", "location": "Student Center", "totalSeats": 16, "rsvpCount": 9, "status": "open" },
+    { "id": "4", "title": "Entrepreneurship Workshop", "date": "2026-12-26", "location": "Room 204", "totalSeats": 50, "rsvpCount": 12, "status": "open" },
+    { "id": "5", "title": "Photography Walk", "date": "2026-12-27", "location": "Campus Gate", "totalSeats": 20, "rsvpCount": 20, "status": "full" },
+    { "id": "6", "title": "Debate Club Finals", "date": "2026-12-29", "location": "Auditorium", "totalSeats": 80, "rsvpCount": 15, "status": "open" }
+  ]
+}
