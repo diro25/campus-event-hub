@@ -1,12 +1,155 @@
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function ItemDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [fetchState, setFetchState] = useState({
+    id: null,
+    event: null,
+    error: null,
+  });
+  const [actionError, setActionError] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(`${API_URL}/events/${id}`, { signal: controller.signal })
+      .then((res) => {
+        if (res.status === 404) {
+          throw new Error("Event not found");
+        }
+        if (!res.ok) {
+          throw new Error("Failed to load event");
+        }
+        return res.json();
+      })
+      .then((data) => {
+        setFetchState({ id, event: data, error: null });
+        setActionError(null);
+      })
+      .catch((err) => {
+        if (err.name === "AbortError") return;
+        setFetchState({ id, event: null, error: err.message });
+      });
+
+    return () => controller.abort();
+  }, [id]);
+
+  const loading = fetchState.id !== id;
+  const event = loading ? null : fetchState.event;
+  const error = loading ? null : fetchState.error;
+
+  function handleRsvp() {
+    if (!event || isSubmitting) return;
+    if (event.totalSeats > 0 && event.rsvpCount >= event.totalSeats) return;
+
+    const nextRsvpCount = event.rsvpCount + 1;
+    const nextStatus =
+      event.totalSeats > 0 && nextRsvpCount >= event.totalSeats ? "full" : "open";
+
+    setIsSubmitting(true);
+    setActionError(null);
+
+    fetch(`${API_URL}/events/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        rsvpCount: nextRsvpCount,
+        status: nextStatus,
+      }),
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to update RSVP");
+        }
+        return res.json();
+      })
+      .then((updatedEvent) => {
+        setFetchState({ id, event: updatedEvent, error: null });
+        setIsSubmitting(false);
+      })
+      .catch((err) => {
+        setActionError(err.message);
+        setIsSubmitting(false);
+      });
+  }
+
+  function handleCancelEvent() {
+    if (!event || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setActionError(null);
+
+    fetch(`${API_URL}/events/${id}`, {
+      method: "DELETE",
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to cancel event");
+        }
+        navigate("/");
+      })
+      .catch((err) => {
+        setActionError(err.message);
+        setIsSubmitting(false);
+      });
+  }
+
+  if (loading) {
+    return (
+      <div>
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (error || !event) {
+    return (
+      <div>
+        <h1>Event Not Found</h1>
+        <p>Error: {error || "Event not found"}</p>
+        <p>
+          <Link to="/">Back to Home</Link>
+        </p>
+      </div>
+    );
+  }
+
+  const isFull = event.totalSeats > 0 && event.rsvpCount >= event.totalSeats;
 
   return (
     <div>
-      <h1>Event Detail</h1>
-      <p>Showing details for event ID: {id} (Ebisa's page).</p>
+      <h1>{event.title}</h1>
+      <p>Date: {event.date}</p>
+      <p>Location: {event.location}</p>
+      <p>
+        Seats Booked: {event.rsvpCount} / {event.totalSeats}
+      </p>
+      <p>Status: {event.status}</p>
+
+      {actionError && <p role="alert">Error: {actionError}</p>}
+
+      <div style={{ display: "flex", gap: "12px", justifyContent: "center", marginTop: "16px" }}>
+        <button
+          type="button"
+          onClick={handleRsvp}
+          disabled={isSubmitting || isFull}
+        >
+          RSVP
+        </button>
+        <button
+          type="button"
+          onClick={handleCancelEvent}
+          disabled={isSubmitting}
+        >
+          Cancel Event
+        </button>
+      </div>
     </div>
   );
 }
