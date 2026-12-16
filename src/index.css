@@ -125,3 +125,82 @@ li a {
 li a:hover {
   color: var(--accent);
 }
+.controls-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.controls-row input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+select {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.event-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.event-meta {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-open {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--success);
+}
+
+.badge-full {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+}
+
+.empty-state {
+  color: var(--text-muted);
+  padding: 24px;
+  text-align: center;
+}
+.detail-info p {
+  margin: 6px 0;
+  color: var(--text-muted);
+}
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.detail-info p {
+  margin: 6px 0;
+  color: var(--text-muted);
+}
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+[role="alert"] {
+  color: var(--danger);
+}

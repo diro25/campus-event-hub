@@ -102,7 +102,7 @@ function ItemDetail() {
 
   if (loading) {
     return (
-      <div>
+      <div className="page">
         <p>Loading...</p>
       </div>
     );
@@ -110,12 +110,14 @@ function ItemDetail() {
 
   if (error || !event) {
     return (
-      <div>
-        <h1>Event Not Found</h1>
-        <p>Error: {error || "Event not found"}</p>
-        <p>
-          <Link to="/">Back to Home</Link>
-        </p>
+      <div className="page">
+        <div className="card">
+          <h1>Event Not Found</h1>
+          <p>Error: {error || "Event not found"}</p>
+          <p>
+            <Link to="/">Back to Home</Link>
+          </p>
+        </div>
       </div>
     );
   }
@@ -123,32 +125,37 @@ function ItemDetail() {
   const isFull = event.totalSeats > 0 && event.rsvpCount >= event.totalSeats;
 
   return (
-    <div>
-      <h1>{event.title}</h1>
-      <p>Date: {event.date}</p>
-      <p>Location: {event.location}</p>
-      <p>
-        Seats Booked: {event.rsvpCount} / {event.totalSeats}
-      </p>
-      <p>Status: {event.status}</p>
+    <div className="page">
+      <div className="card">
+        <h1>{event.title}</h1>
 
-      {actionError && <p role="alert">Error: {actionError}</p>}
+        <div className="detail-info">
+          <p>Date: {event.date}</p>
+          <p>Location: {event.location}</p>
+          <p>
+            Seats Booked: {event.rsvpCount} / {event.totalSeats}
+          </p>
+          <p>Status: {event.status}</p>
+        </div>
 
-      <div style={{ display: "flex", gap: "12px", justifyContent: "center", marginTop: "16px" }}>
-        <button
-          type="button"
-          onClick={handleRsvp}
-          disabled={isSubmitting || isFull}
-        >
-          RSVP
-        </button>
-        <button
-          type="button"
-          onClick={handleCancelEvent}
-          disabled={isSubmitting}
-        >
-          Cancel Event
-        </button>
+        {actionError && <p role="alert">Error: {actionError}</p>}
+
+        <div className="detail-actions">
+          <button
+            type="button"
+            onClick={handleRsvp}
+            disabled={isSubmitting || isFull}
+          >
+            RSVP
+          </button>
+          <button
+            type="button"
+            onClick={handleCancelEvent}
+            disabled={isSubmitting}
+          >
+            Cancel Event
+          </button>
+        </div>
       </div>
     </div>
   );

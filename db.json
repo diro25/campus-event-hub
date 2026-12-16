@@ -1,15 +1,6 @@
 {
   "events": [
     {
-      "id": "1",
-      "title": "Tech Talk: AI in Ethiopia",
-      "date": "2026-12-20",
-      "location": "Main Hall",
-      "totalSeats": 100,
-      "rsvpCount": 42,
-      "status": "open"
-    },
-    {
       "id": "2",
       "title": "Coding Bootcamp Kickoff",
       "date": "2026-12-22",
