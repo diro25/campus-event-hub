@@ -44,10 +44,9 @@ function AddEvent() {
         <div>
           <label>Title:</label>
           <input
-            type="number"
-            value={totalSeats}
-            onChange={(e) => setTotalSeats(e.target.value)}
-            min="1"
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
             required
           />
         </div>
@@ -75,6 +74,7 @@ function AddEvent() {
             type="number"
             value={totalSeats}
             onChange={(e) => setTotalSeats(e.target.value)}
+            min="1"
             required
           />
         </div>

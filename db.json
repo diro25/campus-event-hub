@@ -53,15 +53,6 @@
       "totalSeats": 80,
       "rsvpCount": 15,
       "status": "open"
-    },
-    {
-      "title": "Movie Night",
-      "date": "2026-12-16",
-      "location": "anphi",
-      "totalSeats": -8,
-      "rsvpCount": 0,
-      "status": "open",
-      "id": "UOd_wU7kadg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
