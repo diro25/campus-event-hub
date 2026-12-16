@@ -75,17 +75,24 @@ function Home() {
         <ul>
           {filteredEvents.map((event) => (
             <li key={event.id}>
-              <div className="event-row">
-                <div>
-                  <Link to={`/item/${event.id}`}>{event.title}</Link>
-                  <div className="event-meta">
-                    {event.date} · {event.location} · {event.rsvpCount}/{event.totalSeats} seats
+              <Link to={`/item/${event.id}`} className="event-card-link">
+                <div className="event-card">
+                  {event.image && (
+                    <img src={event.image} alt={event.title} className="event-thumb" />
+                  )}
+                  <div className="event-card-body">
+                    <div className="event-row">
+                      <span className="event-title-text">{event.title}</span>
+                      <span className={`badge ${event.status === "open" ? "badge-open" : "badge-full"}`}>
+                        {event.status}
+                      </span>
+                    </div>
+                    <div className="event-meta">
+                      {event.date} · {event.location} · {event.rsvpCount}/{event.totalSeats} seats
+                    </div>
                   </div>
                 </div>
-                <span className={`badge ${event.status === "open" ? "badge-open" : "badge-full"}`}>
-                  {event.status}
-                </span>
-              </div>
+              </Link>
             </li>
           ))}
         </ul>

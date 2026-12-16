@@ -50,7 +50,9 @@ function ItemDetail() {
 
     const nextRsvpCount = event.rsvpCount + 1;
     const nextStatus =
-      event.totalSeats > 0 && nextRsvpCount >= event.totalSeats ? "full" : "open";
+      event.totalSeats > 0 && nextRsvpCount >= event.totalSeats
+        ? "full"
+        : "open";
 
     setIsSubmitting(true);
     setActionError(null);
@@ -124,9 +126,12 @@ function ItemDetail() {
 
   const isFull = event.totalSeats > 0 && event.rsvpCount >= event.totalSeats;
 
-  return (
+return (
     <div className="page">
       <div className="card">
+        {event.image && (
+          <img src={event.image} alt={event.title} className="detail-hero" />
+        )}
         <h1>{event.title}</h1>
 
         <div className="detail-info">
@@ -146,7 +151,7 @@ function ItemDetail() {
             onClick={handleRsvp}
             disabled={isSubmitting || isFull}
           >
-            RSVP
+            {isFull ? "Event Full" : "RSVP"}
           </button>
           <button
             type="button"

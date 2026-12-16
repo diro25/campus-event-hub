@@ -6,6 +6,7 @@ function AddEvent() {
   const [title, setTitle] = useState("");
   const [date, setDate] = useState("");
   const [location, setLocation] = useState("");
+  const [image, setImage] = useState("");
   const [totalSeats, setTotalSeats] = useState("");
   const [error, setError] = useState(null);
 
@@ -19,8 +20,10 @@ function AddEvent() {
       totalSeats: Number(totalSeats),
       rsvpCount: 0,
       status: "open",
+      image:
+        image ||
+        `https://picsum.photos/seed/${encodeURIComponent(title)}/640/360`,
     };
-
     fetch(`${import.meta.env.VITE_API_URL}/events`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -76,6 +79,15 @@ function AddEvent() {
             onChange={(e) => setTotalSeats(e.target.value)}
             min="1"
             required
+          />
+        </div>
+        <div>
+          <label>Image URL (optional):</label>
+          <input
+            type="text"
+            value={image}
+            onChange={(e) => setImage(e.target.value)}
+            placeholder="Leave blank for a random photo"
           />
         </div>
         <button type="submit">Create Event</button>

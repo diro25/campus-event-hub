@@ -24,8 +24,8 @@
       "date": "2026-12-26",
       "location": "Room 204",
       "totalSeats": 50,
-      "rsvpCount": 12,
-      "status": "open"
+      "rsvpCount": 50,
+      "status": "full"
     },
     {
       "id": "5",
@@ -44,6 +44,15 @@
       "totalSeats": 80,
       "rsvpCount": 15,
       "status": "open"
+    },
+    {
+      "title": "aa",
+      "date": "2026-12-18",
+      "location": "aa",
+      "totalSeats": 32,
+      "rsvpCount": 3,
+      "status": "open",
+      "id": "bxHpOMYvUzU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
